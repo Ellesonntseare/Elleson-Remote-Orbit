@@ -1,5 +1,9 @@
 # Elleson Remote Orbit
 
+For the single-file Windows x64 app, download **Elleson-Remote-Orbit.exe** from [Releases](https://github.com/Ellesonntseare/Elleson-Remote-Orbit/releases) and double-click it. It extracts its bundled runtime to a temporary folder and removes that folder after a normal exit. To try a demo screen, run `Elleson-Remote-Orbit.exe --demo`.
+
+The repository also contains the extracted application. Run **Launch-Orbit.bat** from that folder or rebuild the portable executable with `packaging\Build-Orbit.ps1` on Windows.
+
 A small Windows PC screen viewer with disappearing ink visible on the host desktop. Open it from another PC or a phone. There is no account, signup, or login page.
 
 ## Share over the internet
