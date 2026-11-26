@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elleson Remote</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="brand" href="/">e<span>ELLESON <b>REMOTE</b></span></a><span id="state" role="status">Disconnected</span></header>
+<main>
+  <section id="viewer">
+    <div class="toolbar">
+      <div><span class="live-dot"></span> LIVE SCREEN <span class="muted">/ Shared ink</span></div>
+      <div class="tools">
+        <button id="pen" aria-pressed="false">✎ Draw</button>
+        <button id="text-toggle" aria-controls="text-entry" aria-expanded="false" disabled>Text</button>
+        <select id="reaction" aria-label="Send an emoji reaction" disabled>
+          <option value="">React</option>
+          <option>👍</option><option>❤️</option><option>😂</option><option>🎉</option><option>🔥</option><option>👏</option>
+        </select>
+        <label class="color-label">Ink <input id="color" type="color" value="#52f5c5" aria-label="Drawing color"></label>
+        <label>Ink fade <select id="fade" aria-label="Fade delay"><option value="1000">1 sec</option><option value="2000" selected>2 sec</option><option value="4000">4 sec</option></select></label>
+        <button id="clear">Clear</button>
+        <button id="full">Full screen</button>
+        <button id="leave">Disconnect</button>
+      </div>
+    </div>
+    <form id="text-entry" hidden>
+      <input id="text-message" type="text" aria-label="Message to send" placeholder="Type a message" autocomplete="off">
+      <select id="text-size" aria-label="Text size">
+        <option value="small">Small</option>
+        <option value="medium" selected>Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <label for="text-duration" class="duration-setting">Seconds <input id="text-duration" type="number" inputmode="numeric" min="1" step="1" value="10" required></label>
+      <button id="text-send" type="submit">Send</button>
+      <span id="text-status" role="status" hidden></span>
+    </form>
+    <div id="stage">
+      <img id="screen" alt="Remote desktop">
+      <canvas id="ink" aria-label="Temporary drawing surface"></canvas>
+      <div id="reactions" aria-live="polite"></div>
+      <div id="text-overlay" aria-live="polite" aria-relevant="additions"></div>
+      <div id="waiting">Open the private connection link shown on your host PC.</div>
+    </div>
+    <footer><span id="hint">Computer: hold Ctrl and move to draw · Phone: tap Draw, then swipe</span><span id="inkstate" role="status">Host ink: connecting…</span></footer>
+  </section>
+</main>
+<script src="/app.js"></script></body></html>
